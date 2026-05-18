@@ -100,7 +100,3 @@ Point-in-time research reports. Treat as historical snapshots, not living docs.
 - [Marketing Positioning](Research-Marketing-Positioning)
 - [Translation History — Gemini](Research-Translation-History-Gemini)
 - [Translation History — Grok](Research-Translation-History-Grok)
-
-## Outreach
-
-- [CDLI Courtesy Email Draft](CDLI-Courtesy-Email-Draft)

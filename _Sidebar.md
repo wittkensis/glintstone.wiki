@@ -75,6 +75,3 @@
 - [Marketing Positioning](Research-Marketing-Positioning)
 - [Translation History — Gemini](Research-Translation-History-Gemini)
 - [Translation History — Grok](Research-Translation-History-Grok)
-
-**Outreach**
-- [CDLI Courtesy Email](CDLI-Courtesy-Email-Draft)
