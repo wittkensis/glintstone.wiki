@@ -147,9 +147,9 @@ Key issues and their fixes:
 |-------|----------|-----|
 | Period string chaos (46+ formats) | High | `period_canon` lookup + `period_normalized` column |
 | Language code mismatch (CDLI vs ORACC) | High | `language_map` lookup + `languages` JSON array |
-| 72% of lemma rows are unlemmatized tokens | High | Separate tokens (all 309k) from lemmatizations (86k with real identifications) |
+| ORACC lemma dead-letter backlog (~2.4M) | Medium | Tokens in ORACC CDL files that cannot be matched to `text_lines` because those texts lack ATF. Tracked in `dead_letters`, replayable when ATF coverage expands. |
 | Sign annotations use MZL, no OGSL concordance | High | Auto-match via Unicode bridge, flag ~200-400 unresolved |
-| Empty glossary_senses table | High | Parse senses[] arrays from ORACC glossary JSON |
+| Glossary senses sparsely populated | Medium | senses[] arrays parsed from ORACC glossary JSON; 860k rows loaded |
 | Glossary entry dedup across projects | Medium | UNIQUE(headword, language, project), keep all with source attribution |
 
 ### Per-Import Validation
@@ -177,7 +177,7 @@ The `ImportCheckpoint` class provides:
 
 Glintstone surfaces data gaps honestly rather than hiding them. Key coverage metrics:
 
-- **Lemmatization**: Only ~2% of artifacts have ORACC linguistic annotation. The remaining 98% exist at the identity or text layer only.
+- **Lemmatization**: ~2% of artifacts have ORACC linguistic annotation (416k lemmatization rows across ~8k texts). The remaining 98% exist at the identity or text layer only. The dead-letter queue holds ~2.4M unmatched ORACC lemma tokens for texts not yet ATF-parsed.
 - **Geographic coordinates**: ~3% of artifacts have Pleiades-linked coordinates (via ORACC geojson).
 - **Physical dimensions**: Width/height available for ~18% of artifacts.
 - **Images**: Coverage varies widely by collection. Many tablets have no published photographs.

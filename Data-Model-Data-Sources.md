@@ -69,50 +69,58 @@ The richest source of linguistic annotation for cuneiform texts. ORACC is organi
 
 **License**: CC BY-SA 3.0 (per project; some may vary)
 
-### Projects
+### Projects integrated
 
-Glintstone downloads all available ORACC project zip archives. Currently integrated or available:
+Glintstone integrates **~115 ORACC projects** across 6 connectors. All project data is downloaded as zip archives and processed by the ingestion framework. The full project list lives in each connector's `ORACC_PROJECTS` constant; representative projects:
 
-| Project | Corpus | Coverage |
-|---------|--------|----------|
-| dcclt | Digital Corpus of Cuneiform Lexical Texts | Lexical lists, school texts |
-| epsd2 | electronic Pennsylvania Sumerian Dictionary | Sumerian dictionary (1.8 GB) |
-| saao (saa01-saa20) | State Archives of Assyria Online | Neo-Assyrian state correspondence |
-| rinap (rinap1-5) | Royal Inscriptions of the Neo-Assyrian Period | Royal inscriptions |
-| riao (riao1-3) | Royal Inscriptions of Assyria Online | Earlier Assyrian royal inscriptions |
-| etcsri | Electronic Text Corpus of Sumerian Royal Inscriptions | Sumerian royal texts |
-| blms | Babylonian Literary and Mythological Texts | Literary texts |
-| hbtin | Hellenistic Babylonia: Texts, Iconography, Names | Late Babylonian texts |
-| dccmt | Digital Corpus of Cuneiform Mathematical Texts | Mathematical texts |
-| ribo | Royal Inscriptions of Babylonia Online | Babylonian royal inscriptions |
-| amgg | Akkadian Medicine and Greco-Roman connections | Medical texts |
-| ogsl | ORACC Global Sign List | Sign inventory (~3,367 signs with readings, see below) |
-| etcsl | Electronic Text Corpus of Sumerian Literature | Sumerian literary texts with lemmatization |
-
-Several additional projects (rime, cams, ctij) are known to exist but return server errors when fetched.
+| Family | Projects | Corpus |
+|--------|----------|--------|
+| **dcclt** + subprojects | dcclt, dcclt/ebla, dcclt/jena, dcclt/nineveh, dcclt/signlists | Cuneiform lexical texts and school texts |
+| **epsd2** | epsd2 | Electronic Pennsylvania Sumerian Dictionary |
+| **saao** + subprojects | saao, saa01–saa21, saas2, aebp, knpp | State Archives of Assyria (Neo-Assyrian letters, treaties) |
+| **rinap** + subprojects | rinap, rinap1–rinap5 | Royal Inscriptions of the Neo-Assyrian Period |
+| **riao** / **ribo** + subprojects | riao, ribo, ribo/babylon2–10 | Royal inscriptions of Assyria and Babylonia |
+| **etcsri** | etcsri | Sumerian Royal Inscriptions |
+| **blms** | blms | Babylonian Literary and Mythological Sources |
+| **cams** + subprojects | cams, cams/gkab, cams/anzu, cams/barutu, cams/etana, cams/ludlul, cams/selbi, cams/akno, cams/ntlab | Corpus of Ancient Mesopotamian Scholarship |
+| **atae** + subprojects | atae/assur, atae/kalhu, atae/nineveh, atae/durszarrukin, + 12 others | Neo-Assyrian archival texts by site |
+| **adsd** + subprojects | adsd, adsd/adart1–adart6 | Astronomical Diaries and Sundry Diaries |
+| **cmawro** + subprojects | cmawro, cmawro/cmawr1–3, cmawro/maqlu | Anti-witchcraft rituals |
+| **asbp** + subprojects | asbp, asbp/ninmed, asbp/rlasb | Ashurbanipal Library Project |
+| Other top-level | akklove, ario, armep, babcity, balt, borsippa, btmao, btto, ckst, ctij, dsst, ecut, edlex, eisl, glass, hbtin, dccmt, lacost, nere, nimrud, obel, obmc, obta, oimea, pnao, suhu, tcma, tsae, urap, aemw/amarna, … | Various specialized corpora |
 
 ### Access method
 
-- **API**: Each project publishes a zip archive at `http://oracc.org/{project}/json`
+- **Download**: `https://build-oracc.museum.upenn.edu/json/<slug>.zip` for most projects, where subproject slugs use hyphens (`cams/gkab` → `cams-gkab.zip`). A small number of projects use `https://oracc.museum.upenn.edu/<project>/json.zip` instead (the build server returns 500 for these; both URLs are tried by `scripts/download-oracc.sh`).
 - **Contents per project**:
   - `catalogue.json` — project-specific artifact metadata with Pleiades geographic IDs
-  - `corpus/*.json` — per-text CDL (Chunk-Delimiter-Lemma) trees with sign-level linguistic annotation
-  - `glossary/gloss-{lang}.json` — dictionary entries, variant forms, senses
-  - `geojson/*.geojson` — archaeological site coordinates (6 projects)
+  - `corpusjson/P*.json` — per-text CDL (Chunk-Delimiter-Lemma) trees with sign-level annotation
+  - `gloss-{lang}.json` — dictionary entries, variant forms, senses
+  - `cat.geojson` — archaeological site coordinates (most projects)
 
 ### Lemmatization
 
-- **Records**: ~309k lemma tokens from corpus JSON across all projects
-- **Coverage**: ~7,500 texts lemmatized out of 389k total artifacts (approximately 2% coverage)
-- **Structure**: CDL trees decompose each text into nested nodes: chunk > lemma > grapheme
-- **Language codes**: ISO-style (sux, akk, akk-x-stdbab, akk-x-oldbab, qpn, akk-x-neoass, etc.)
-- **Schema targets**: `tokens`, `token_readings`, `lemmatizations`, `morphology`
+- **Records**: 416,911 lemmatization rows (as of 2026-05-19)
+- **Coverage**: ~2% of artifacts have ORACC linguistic annotation; coverage is deep where it exists (lemma + norm + morph per token)
+- **Structure**: CDL trees decompose each text into nested nodes: chunk > lemma > grapheme. Position within a line is encoded in hex in the `ref` field.
+- **Language codes**: 14 language codes — sux, akk, akk-x-stdbab, akk-x-oldbab, akk-x-neoass, akk-x-neobab, akk-x-ltebab, qpn, sux-x-emesal, and others
+- **Schema targets**: `lemmatizations` (token-level), `lexical_norms` (normalized forms), `lexical_norm_forms`
+- **Dead-letter note**: ~2.4M ORACC lemma tokens could not be matched to existing `text_lines` or `tokens` because those texts have not been imported through the ATF parser. These are tracked in `dead_letters` and can be replayed once ATF coverage expands.
 
 ### Glossaries
 
-- **Records**: ~21k dictionary entries, ~40k variant forms, ~5k entries with sense data
-- **Sources**: gloss-sux.json (Sumerian), gloss-akk.json (Akkadian), gloss-akk-x-stdbab.json (Standard Babylonian), gloss-akk-x-oldbab.json (Old Babylonian), gloss-qpn.json (proper nouns)
-- **Schema targets**: `glossary_entries`, `glossary_forms`, `glossary_senses`
+- **Glossary entries**: 220,349 across 103 ORACC projects (`glossary_entries` table)
+- **Glossary forms**: 1,469,845 written/orthographic variants (`glossary_forms` table)
+- **Lexical lemmas**: 346,480 normalized dictionary entries across 14 languages (`lexical_lemmas` table)
+- **Lexical norms**: 834,235 normalized forms; 381,460 norm-form spellings (`lexical_norms`, `lexical_norm_forms`)
+- **Lexical senses**: 860,940 meaning distinctions (`lexical_senses` table)
+- **Sources**: gloss-sux.json (Sumerian), gloss-akk.json (Akkadian), gloss-akk-x-stdbab.json (Standard Babylonian), gloss-akk-x-oldbab.json (Old Babylonian), gloss-qpn.json (proper nouns), and language-specific variants per project
+- **Schema targets**: `glossary_entries`, `glossary_forms`, `lexical_lemmas`, `lexical_senses`, `lexical_norms`, `lexical_norm_forms`
+
+### Credits
+
+- **Records**: 35,609 per-text editorial credit rows (`artifact_credits` table) across 61 ORACC projects
+- **Schema target**: `artifact_credits` (p_number, oracc_project, credits_text)
 
 ---
 
@@ -181,14 +189,12 @@ Fragment-level scholarly editions with OCR training data and bibliographic citat
 
 ## ePSD2 (electronic Pennsylvania Sumerian Dictionary)
 
-Comprehensive Sumerian dictionary, hosted as an ORACC project.
+Comprehensive Sumerian dictionary, hosted as an ORACC project (`epsd2`). Integrated via the dedicated `epsd2.py` connector (lexical schema) and also covered by the ORACC family of connectors (glossaries, norms).
 
 **License**: Part of ORACC (CC BY-SA 3.0)
-**Access**: ORACC project zip (epsd2)
 
-- **Size**: 1.8 GB of dictionary data
-- **Coverage**: Comprehensive Sumerian lexicon with attestation counts, forms, and senses
-- **Schema target**: `glossary_entries`, `glossary_forms`, `glossary_senses`
+- **Lexical lemmas**: 15,940 from source `epsd2` (Sumerian headwords with full sense/norm data)
+- **Schema targets**: `lexical_lemmas`, `lexical_senses`, `lexical_norms`, `lexical_norm_forms`
 
 ---
 
@@ -262,7 +268,7 @@ These sources backfill bibliographic metadata and scholar identification. See [c
 
 ### ETCSL (Electronic Text Corpus of Sumerian Literature)
 
-- **Status**: Available as ORACC project (partially integrated)
+- **Status**: Connector wired; zip download returns empty archive from build server. Data not yet loaded.
 - **Content**: XML/HTML transliterations of Sumerian literary texts with lemmatization
 - **License**: CC BY-SA 3.0 (ORACC)
 - **Priority**: Complements ePSD2 for Sumerian literary corpus

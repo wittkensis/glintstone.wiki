@@ -159,10 +159,13 @@ GRANT USAGE, SELECT ON SEQUENCE new_table_id_seq TO glintstone;
 | Table | Rows | Notes |
 |-------|------|-------|
 | artifacts | 353,283 | Every known tablet |
-| text_lines | 1,395,668 | ATF decomposed |
-| tokens | 3,957,240 | Individual words |
-| lexical_lemmas | 61,435 | Dictionary entries |
-| lexical_senses | 155,491 | Meaning distinctions |
+| text_lines | 1,728,706 | ATF decomposed |
+| tokens | 4,905,814 | Individual words |
+| lemmatizations | 416,911 | Token-level linguistic annotations |
+| lexical_lemmas | 346,480 | Dictionary entries across 14 languages |
+| lexical_norms | 834,235 | Normalized forms per lemma |
+| glossary_entries | 220,349 | ORACC glossary entries (103 projects) |
+| lexical_senses | 860,940 | Meaning distinctions |
 | scholars | 20,490 | Researcher registry |
 | publications | 16,725 | Academic bibliography |
 
@@ -199,7 +202,7 @@ Key connectors:
 | `oracc_lemmatizations.py` | ORACC linguistic annotations |
 | `oracc_glossaries.py` | ORACC glossary entries |
 | `epsd2.py` | ePSD2 Sumerian dictionary |
-| `oracc_lexical_glossaries.py` | ORACC glossaries (8 projects, 6 langs) |
+| `oracc_lexical_glossaries.py` | ORACC glossaries (~115 projects, 14 langs) |
 | `translation_line_matcher.py` | Match translations to text_lines |
 | `baby_lemmatizer.py` | ML lemmatization (BabyLemmatizer) |
 
